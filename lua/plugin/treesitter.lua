@@ -4,29 +4,28 @@ return {
     init = function()
       vim.cmd.normal("TSUpdate")
     end,
-    config = function()
-      require("nvim-treesitter.configs").setup({
-        ensure_installed = {
-          "lua",
-          "javascript",
-          "tsx",
-          "typescript",
-          "json",
-          "toml",
-          "bash",
-          "ini",
-          "vimdoc",
-          "markdown",
-          "markdown_inline",
-          "prisma",
-          "python",
-          "query",
-          "html",
-        },
-        highlight = { enable = true },
-        -- indent = { enable = true },
-      })
-    end,
+    -- config = function()
+    --   require("nvim-treesitter").setup({
+    --     ensure_installed = {
+    --       "lua",
+    --       "javascript",
+    --       "tsx",
+    --       "typescript",
+    --       "json",
+    --       "toml",
+    --       "bash",
+    --       "ini",
+    --       "markdown",
+    --       "markdown_inline",
+    --       "prisma",
+    --       "python",
+    --       "query",
+    --       "html",
+    --     },
+    --     -- highlight = { enable = true },
+    --     -- indent = { enable = true },
+    --   })
+    -- end,
   },
   {
     "nvim-treesitter/nvim-treesitter-context",

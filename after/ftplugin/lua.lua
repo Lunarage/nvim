@@ -1,4 +1,4 @@
-local Utils = require("../../utils")
+local Utils = require("utils")
 
 local tab_width = 2
 

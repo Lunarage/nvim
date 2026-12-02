@@ -1,63 +1,48 @@
 return {
---   {
---     "anuvyklack/pretty-fold.nvim",
---     config = function()
---       require("pretty-fold").setup({
---         sections = {
---           left = {
---             "content",
---             "├",
---           },
---           right = {
---             "┤ ",
---             "number_of_folded_lines",
---             " : ",
---             "percentage",
---             " ├─",
---             function(config)
---               return config.fill_char:rep(3)
---             end,
---           },
---         },
---         fill_char = "─",
+  {
+    "kevinhwang91/nvim-ufo",
+    dependencies = {
+      "kevinhwang91/promise-async",
+    },
+    config = function()
+      local ufo = require("ufo")
 
---         remove_fold_markers = true,
+      local handler = function(virtText, lnum, endLnum, width, truncate)
+        local newVirtText = {}
+        local suffix = (' 󰁂 %d '):format(endLnum - lnum)
+        local sufWidth = vim.fn.strdisplaywidth(suffix)
+        local targetWidth = width - sufWidth
+        local curWidth = 0
+        for _, chunk in ipairs(virtText) do
+            local chunkText = chunk[1]
+            local chunkWidth = vim.fn.strdisplaywidth(chunkText)
+            if targetWidth > curWidth + chunkWidth then
+                table.insert(newVirtText, chunk)
+            else
+                chunkText = truncate(chunkText, targetWidth - curWidth)
+                local hlGroup = chunk[2]
+                table.insert(newVirtText, {chunkText, hlGroup})
+                chunkWidth = vim.fn.strdisplaywidth(chunkText)
+                -- str width returned from truncate() may less than 2nd argument, need padding
+                if curWidth + chunkWidth < targetWidth then
+                    suffix = suffix .. (' '):rep(targetWidth - curWidth - chunkWidth)
+                end
+                break
+            end
+            curWidth = curWidth + chunkWidth
+        end
+        table.insert(newVirtText, {suffix, 'MoreMsg'})
+        return newVirtText
+      end
 
---         -- Keep the indentation of the content of the fold string.
---         keep_indentation = true,
-
---         -- Possible values:
---         -- "delete" : Delete all comment signs from the fold string.
---         -- "spaces" : Replace all comment signs with equal number of spaces.
---         -- false    : Do nothing with comment signs.
---         process_comment_signs = "delete",
-
---         -- Comment signs additional to the value of `&commentstring` option.
---         comment_signs = {},
-
---         -- List of patterns that will be removed from content foldtext section.
---         stop_words = {
---           "@brief%s*", -- (for C++) Remove '@brief' and all spaces after.
---         },
-
---         add_close_pattern = "last_line", -- true, 'last_line' or false
-
---         matchup_patterns = {
---           -- Lua patterns
---           { "^%s*do$", "end" },
---           { "^%s*if", "end" },
---           { "^%s*for", "end" },
---           { "function%s*%(", "end" },
-
---           -- Standard patterns
---           { "%(", ")" }, -- % to escape lua pattern char
---           { "%[", "]" }, -- % to escape lua pattern char
---           { "{", "}" },
---         },
-
---         ft_ignore = { "neorg" },
---       })
---       vim.opt.foldcolumn="0"
---     end,
---   },
+      ufo.setup({
+          open_fold_hl_timeout = 0,
+          ---@diagnostic disable-next-line: unused-local
+          provider_selector = function(bufnr, filetype, buftype)
+            return {"treesitter", "indent"}
+          end,
+          fold_virt_text_handler = handler
+        })
+    end,
+  },
 }

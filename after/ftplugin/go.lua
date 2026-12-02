@@ -1,4 +1,4 @@
-local Utils = require("../../utils")
+local Utils = require("utils")
 
 local tab_width = 2
 
@@ -9,7 +9,8 @@ vim.opt_local.expandtab = false
 
 vim.opt_local.colorcolumn = "100"
 
-vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt_local.foldmethod = "expr"
+vim.treesitter.start()
+vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.wo[0][0].foldmethod = 'expr'
 
 Utils.nnoremap("<leader>f", ":Format<CR>")

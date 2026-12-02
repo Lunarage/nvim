@@ -4,19 +4,128 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-telescope/telescope-fzf-writer.nvim",
+      "LinArcX/telescope-command-palette.nvim",
     },
     keys = {
       { "<leader>ff", "<cmd>Telescope find_files<cr>" },
       { "<leader>fg", "<cmd>Telescope live_grep glob_pattern=!node_modules/**/*<cr>" },
       { "<leader>fh", "<cmd>Telescope help_tags<cr>" },
       { "<leader>fr", "<cmd>Telescope lsp_references<cr>" },
+      { "<leader>pp", "<cmd>Telescope command_palette<cr>" },
       { "gd", "<cmd>Telescope lsp_implementations<cr>" },
       { "gD", "<cmd>Telescope lsp_definitions<cr>" },
       { "z=", "<cmd>Telescope spell_suggest<cr>" },
     },
     config = function()
       local telescope = require("telescope")
-      telescope.setup({})
+      telescope.setup({
+        extensions = {
+          command_palette = {
+            {
+              "LSP",
+              { "References (<leader>fr)", "Telescope lsp_references" },
+              { "Implementations (gd)", "Telescope lsp_implementations" },
+              { "Definitions (gD)", "Telescope lsp_definitions" },
+              { "Hover doc (gh)", ":Lspsaga hover_doc" },
+              { "Code action", ":Lspsaga code_action" },
+              { "Rename (F2)", ":Lspsaga rename" },
+              { "Finder (<leader>lf)", ":Lspsaga finder" },
+              { "Outline", ":Lspsaga outline" },
+              { "Incoming calls", ":Lspsaga incoming_calls" },
+              { "Outgoing calls", ":Lspsaga outgoing_calls" },
+            },
+            {
+              "Git",
+              { "Stage hunk (<leader>hs)", ":Gitsigns stage_hunk" },
+              { "Reset hunk (<leader>hr)", ":Gitsigns reset_hunk" },
+              { "Preview hunk (<leader>hp)", ":Gitsigns preview_hunk" },
+              { "Blame line (<leader>hb)", ":Gitsigns blame_line" },
+              { "Toggle line blame (<leader>tb)", ":Gitsigns toggle_current_line_blame" },
+              { "Toggle deleted (<leader>td)", ":Gitsigns toggle_deleted" },
+              { "Toggle word diff (<leader>tw)", ":Gitsigns toggle_word_diff" },
+              { "Diff this (<leader>hd)", ":Gitsigns diffthis" },
+              { "Neogit status", ":Neogit" },
+              { "Fugitive status", ":Git" },
+              { "Fugitive blame", ":Git blame" },
+              { "Fugitive log", ":Git log --oneline" },
+            },
+            {
+              "Testing",
+              { "Run nearest test (<leader>tt)", ":lua require('neotest').run.run()" },
+              { "Run file tests", ":lua require('neotest').run.run(vim.fn.expand('%'))" },
+              { "Debug test (F5)", ":lua require('neotest').run.run({strategy = 'dap'})" },
+              { "Test summary", ":lua require('neotest').summary.toggle()" },
+              { "Test output panel", ":lua require('neotest').output_panel.toggle()" },
+              { "Stop test", ":lua require('neotest').run.stop()" },
+            },
+            {
+              "Diagnostics",
+              { "Trouble diagnostics (<leader>xX)", ":Trouble diagnostics toggle" },
+              { "Buffer diagnostics (<leader>xx)", ":Trouble diagnostics toggle filter.buf=0" },
+              { "Quickfix list (<leader>xQ)", ":Trouble qflist toggle" },
+              { "Location list (<leader>xL)", ":Trouble loclist toggle" },
+            },
+            {
+              "Tree",
+              { "Toggle NvimTree (<leader>n)", ":NvimTreeToggle" },
+              { "Find file in tree (<leader>N)", ":NvimTreeFindFile" },
+              { "Collapse tree", ":NvimTreeCollapse" },
+              { "Refresh tree", ":NvimTreeRefresh" },
+            },
+            {
+              "Format",
+              { "Format buffer (<leader>f)", ":lua vim.lsp.buf.format()" },
+              { "Text case (ga)", ":TextCaseOpenTelescope", 1 },
+              { "Generate docs (DoGe)", ":DogeGenerate" },
+            },
+            {
+              "File",
+              { "entire selection (C-a)", ':call feedkeys("GVgg")' },
+              { "save current file (C-s)", ":w" },
+              { "save all files (C-A-s)", ":wa" },
+              { "quit (C-q)", ":qa" },
+              {
+                "file browser (C-i)",
+                ":lua require'telescope'.extensions.file_browser.file_browser()",
+                1,
+              },
+              { "search word (A-w)", ":lua require('telescope.builtin').live_grep()", 1 },
+              { "git files (A-f)", ":lua require('telescope.builtin').git_files()", 1 },
+              { "files (C-f)", ":lua require('telescope.builtin').find_files()", 1 },
+            },
+            {
+              "Help",
+              { "tips", ":help tips" },
+              { "cheatsheet", ":help index" },
+              { "tutorial", ":help tutor" },
+              { "summary", ":help summary" },
+              { "quick reference", ":help quickref" },
+              { "search help(F1)", ":lua require('telescope.builtin').help_tags()", 1 },
+            },
+            {
+              "Vim",
+              { "reload vimrc", ":source $MYVIMRC" },
+              { "check health", ":checkhealth" },
+              { "jumps (Alt-j)", ":lua require('telescope.builtin').jumplist()" },
+              { "commands", ":lua require('telescope.builtin').commands()" },
+              { "command history", ":lua require('telescope.builtin').command_history()" },
+              { "registers (A-e)", ":lua require('telescope.builtin').registers()" },
+              { "colorscheme", ":lua require('telescope.builtin').colorscheme()", 1 },
+              { "vim options", ":lua require('telescope.builtin').vim_options()" },
+              { "keymaps", ":lua require('telescope.builtin').keymaps()" },
+              { "buffers", ":Telescope buffers" },
+              { "search history (C-h)", ":lua require('telescope.builtin').search_history()" },
+              { "paste mode", ":set paste!" },
+              { "cursor line", ":set cursorline!" },
+              { "cursor column", ":set cursorcolumn!" },
+              { "spell checker", ":set spell!" },
+              { "relative number", ":set relativenumber!" },
+              { "search highlighting (F12)", ":set hlsearch!" },
+            },
+          },
+        },
+      })
+      telescope.load_extension("command_palette")
     end,
   },
   -- {
@@ -26,6 +135,19 @@ return {
   --     vim.keymap.set({ "n" }, "L", require("actions-preview").code_actions)
   --   end,
   -- },
+  {
+    "folke/snacks.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      local Snacks = require("snacks")
+
+      -- Utility
+      vim.keymap.set("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete buffer" })
+      vim.keymap.set("n", "<leader>z", function() Snacks.zen() end, { desc = "Zen mode" })
+      vim.keymap.set("n", "<leader>h", function() Snacks.notifier.show_history() end, { desc = "Notification history" })
+    end,
+  },
   {
     "lewis6991/gitsigns.nvim",
     config = function()
@@ -124,7 +246,7 @@ return {
 
       require("lualine").setup({
         options = {
-          theme = "catppuccin",
+          theme = "catppuccin-nvim",
           icons_enabled = true,
           disabled_filetypes = {
             "NvimTree",
@@ -163,26 +285,7 @@ return {
     "akinsho/bufferline.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons", "catppuccin/nvim", "levouh/tint.nvim" },
     config = function()
-      local tint_transforms = require("tint.transforms")
-      local tint_colors = require("tint.colors")
       local bufferline = require("bufferline")
-      local colors = require("catppuccin.palettes").get_palette("macchiato")
-      local transform_tint = tint_transforms.tint(-50)
-      local transform_saturate = tint_transforms.saturate(0.4)
-      local dim_color = function(hex_color)
-        return tint_colors.rgb_to_hex(
-          transform_saturate(transform_tint(tint_colors.hex_to_rgb(hex_color)))
-        )
-      end
-
-      local error_color = colors.red
-      local error_color_dim = dim_color(colors.red)
-      local warning_color = colors.yellow
-      local warning_color_dim = dim_color(colors.yellow)
-      local info_color = colors.sapphire
-      local info_color_dim = dim_color(colors.sapphire)
-      local hint_color = colors.teal
-      local hint_color_dim = dim_color(colors.teal)
 
       bufferline.setup({
         options = {
@@ -212,57 +315,15 @@ return {
               or " "
             return " " .. icon
           end,
+          custom_filter = function(buf_number)
+            -- Exclude terminal buffers
+            if vim.bo[buf_number].buftype == "terminal" then
+              return false
+            end
+            return true
+          end,
         },
-        highlights = {
-          fill = { fg = colors.text, bg = colors.mantle },
-          background = { bg = colors.base },
-          buffer_visible = { bg = colors.base },
-          buffer_selected = { bg = colors.surface0, bold = true, italic = false },
-          tab = { bg = colors.base },
-          tab_selected = { bg = colors.surface0, bold = true, italic = false },
-          tab_separator = { fg = colors.mantle, bg = colors.base },
-          tab_separator_selected = { fg = colors.mantle, bg = colors.surface0, bold = true },
-          tab_close = { bg = colors.base },
-          close_button = { bg = colors.base },
-          close_button_visible = { bg = colors.base },
-          close_button_selected = { bg = colors.surface0 },
-          modified = { bg = colors.base },
-          modified_visible = { bg = colors.base },
-          modified_selected = { bg = colors.surface0 },
-          duplicate = { fg = colors.surface2, bg = colors.base },
-          duplicate_visible = { fg = colors.surface2, bg = colors.base },
-          duplicate_selected = { fg = colors.subtext0, bg = colors.surface0, bold = true },
-          diagnostic = { bg = colors.base },
-          diagnostic_visible = { bg = colors.base },
-          diagnostic_selected = { bg = colors.surface0, bold = true },
-          error = { bg = colors.base, fg = error_color_dim },
-          error_visible = { bg = colors.base, fg = error_color_dim },
-          error_selected = { bg = colors.surface0, fg = error_color, bold = true },
-          error_diagnostic = { bg = colors.base, fg = error_color_dim },
-          error_diagnostic_visible = { bg = colors.base, fg = error_color_dim },
-          error_diagnostic_selected = { bg = colors.surface0, fg = error_color, bold = true },
-          warning = { bg = colors.base, fg = warning_color_dim },
-          warning_visible = { bg = colors.base, fg = warning_color_dim },
-          warning_selected = { bg = colors.surface0, fg = warning_color, bold = true },
-          warning_diagnostic = { bg = colors.base, fg = warning_color_dim },
-          warning_diagnostic_visible = { bg = colors.base, fg = warning_color_dim },
-          warning_diagnostic_selected = { bg = colors.surface0, fg = warning_color, bold = true },
-          info = { bg = colors.base, fg = info_color_dim },
-          info_visible = { bg = colors.base, fg = info_color_dim },
-          info_selected = { bg = colors.surface0, fg = info_color, bold = true },
-          info_diagnostic = { bg = colors.base, fg = info_color_dim },
-          info_diagnostic_visible = { bg = colors.base, fg = info_color_dim },
-          info_diagnostic_selected = { bg = colors.surface0, fg = info_color, bold = true },
-          hint = { bg = colors.base, fg = hint_color_dim },
-          hint_visible = { bg = colors.base, fg = hint_color_dim },
-          hint_selected = { bg = colors.surface0, fg = hint_color, bold = true },
-          hint_diagnostic = { bg = colors.base, fg = hint_color_dim },
-          hint_diagnostic_visible = { bg = colors.base, fg = hint_color_dim },
-          hint_diagnostic_selected = { bg = colors.surface0, fg = hint_color, bold = true },
-          separator = { fg = colors.mantle, bg = colors.base },
-          separator_visible = { fg = colors.mantle, bg = colors.base },
-          separator_selected = { fg = colors.mantle, bg = colors.surface0, bold = true },
-        },
+        highlights = require("catppuccin.special.bufferline").get_theme()
       })
     end,
   },

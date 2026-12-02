@@ -4,39 +4,10 @@ return {
     config = function()
       require("formatter").setup({
         filetype = {
-          lua = {
-            require("formatter.filetypes.lua").stylua,
-          },
-          json = {
-            require("formatter.filetypes.json").prettier,
-          },
-          yaml = {
-            require("formatter.filetypes.yaml").yamlfmt,
-          },
-          go = {
-            function()
-              return {
-                exe = "golines",
-                args = {
-                  "--max-len=100",
-                  "--tab-len=2",
-                },
-                stdin = true,
-              }
-            end
-          },
-          markdown = {
-            function()
-              return {
-                exe = "mdformat",
-                args = {
-                  "--wrap 100",
-                  "-",
-                },
-                stdin = true,
-              }
-            end,
-          },
+          lua = { require("formatter.filetypes.lua").stylua },
+          json = { require("formatter.filetypes.json").prettier },
+          yaml = { require("formatter.filetypes.yaml").yamlfmt },
+          go = { require("formatter.filetypes.go").gofumpt },
         },
       })
     end,
@@ -50,10 +21,10 @@ return {
     end,
     keys = {
       "ga",
-      { "ga", "<cmd>TextCaseOpenTelescope<CR>", mode = { "n", "x" }, desc = "Telescope" }
+      { "ga", "<cmd>TextCaseOpenTelescope<CR>", mode = { "n", "x" }, desc = "Telescope" },
     },
     lazy = false,
-  }
+  },
   -- {
   --   "lukas-reineke/lsp-format.nvim",
   --   config = function()

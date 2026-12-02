@@ -33,7 +33,6 @@ return {
       })
     end,
   },
-
   {
     "windwp/nvim-ts-autotag",
     config = function()
@@ -65,11 +64,6 @@ return {
       require("rainbow-delimiters.setup").setup({
         strategy = {
           [""] = rainbow_delimiters.strategy["global"],
-          -- javascript = rainbow_delimiters.strategy["local"],
-          -- typescriptreact = rainbow_delimiters.strategy["local"],
-          -- typescript = rainbow_delimiters.strategy["local"],
-          -- vim = rainbow_delimiters.strategy["local"],
-          -- lua = rainbow_delimiters.strategy["local"],
         },
         query = {
           [""] = "rainbow-delimiters",
@@ -80,7 +74,6 @@ return {
         },
         highlight = highlight,
       })
-
       require("ibl").setup({
         scope = {
           highlight = highlight,
@@ -95,12 +88,6 @@ return {
     end,
   },
   { "rickhowe/diffchar.vim" },
-  {
-    "derektata/lorem.nvim",
-    config = function()
-      require("lorem").opts({})
-    end,
-  },
   {
     "kkoomen/vim-doge",
   },

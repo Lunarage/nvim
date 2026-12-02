@@ -78,17 +78,29 @@ end
 return {
   {
     "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
     config = function()
-      local colors = require("catppuccin.palettes").get_palette("macchiato")
+      local colors = require("catppuccin.palettes").get_palette("mocha")
       require("catppuccin").setup({
-        flavour = "macchiato",
+        flavour = "latte",
         transparent_background = true,
         no_italic = false,
         no_bold = false,
         no_underline = false,
         color_overrides = hi_overrides(colors),
         custom_highlights = hi_overrides,
+        highlight = {
+          enable = true,
+          additional_vim_regex_highlighting = false,
+        },
         default_integrations = true,
+        auto_integrations = true,
+        -- dim_inactive = {
+        --   enabled = true,
+        --   shade = "dark",
+        --   percentage = 0.15,
+        -- },
         integrations = {
           cmp = true,
           gitsigns = true,
@@ -123,7 +135,7 @@ return {
         },
       })
 
-      vim.cmd.colorscheme("catppuccin")
+      vim.cmd.colorscheme("catppuccin-mocha")
     end,
   },
   {

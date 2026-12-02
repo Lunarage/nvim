@@ -1,6 +1,8 @@
 return {
   {
     "folke/trouble.nvim",
+    opts = {},
+    cmd = "Trouble",
     keys = {
       {
         "<leader>xX",
@@ -9,7 +11,7 @@ return {
       },
       {
         "<leader>xx",
-        "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+        "<cmd>Trouble diagnostics toggle focus=false filter.buf=0<cr>",
         desc = "Buffer Diagnostics (Trouble)",
       },
       {
@@ -23,9 +25,6 @@ return {
         desc = "Quickfix List (Trouble)",
       },
     },
-    config = function()
-      require("trouble").setup()
-    end,
   },
   {
     "luozhiya/lsp-virtual-improved.nvim",
@@ -34,20 +33,11 @@ return {
       require("lsp-virtual-improved").setup({
         severity = nil, -- Same usage as virtual_text.severity
         spacing = 4, -- Same usage as virtual_text.spacing
-        prefix = "●", -- Same usage as virtual_text.prefix
+        prefix = "", -- Same usage as virtual_text.prefix
         suffix = "", -- Same usage as virtual_text.suffix
         current_line = "default", -- Current Line: 'only', 'hide', 'default'
         code = nil, -- Show diagnostic code.
       })
-
-      -- local diagnostics = {
-      --   virtual_text = false,
-      --   virtual_improved = {
-      --     current_line = 'only';
-      --   }
-      -- }
-
-      -- vim.diagnostic.config(diagnostics);
     end,
   },
 }
